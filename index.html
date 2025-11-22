@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result Analysis - Home</title>
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        body {
+            background-image: linear-gradient(to top, #e6e9f0 0%, #eef1f5 100%);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            background: #ffffff;
+            padding: 40px 60px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #757575;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+
+        .button-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px 60px;
+            justify-items: center;
+        }
+
+        .button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px;
+            padding: 15px;
+            font-size: 1.5rem;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50%;
+            transition: background 0.3s, transform 0.3s;
+            width: 60px;
+            height: 60px;
+        }
+
+        .button:hover {
+            transform: scale(1.1);
+        }
+
+        .button.student { background: #28a745; }
+        .button.student:hover { background: #1c7c31; }
+
+        .button.teacher { background: #007bff; }
+        .button.teacher:hover { background: #0056b3; }
+
+        .button.admin { background: #fd7e14; }
+        .button.admin:hover { background: #e55d00; }
+
+        .button.mentor { background: #6f42c1; }
+        .button.mentor:hover { background: #59359d; }
+
+        .button i {
+            font-size: 2rem;
+        }
+
+        .button-text {
+            font-size: 1rem;
+            color: #696767;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Welcome to Result Analysis</h1>
+        <p>Please select your role to continue:</p>
+        <div class="button-container">
+            <div>
+                <a href="student_usn_form.php" class="button student">
+                    <i class="fas fa-user-graduate"></i>
+                </a>
+                <div class="button-text">Student</div>
+            </div>
+            <div>
+                <a href="all_branch.html" class="button teacher">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </a>
+                <div class="button-text">Teacher</div>
+            </div>
+            <div>
+                <a href="admin_login.php" class="button admin">
+                    <i class="fas fa-user-cog"></i>
+                </a>
+                <div class="button-text">Admin</div>
+            </div>
+            <div>
+                <a href="/college%20project/teachers_login/cse%20teacher/mentor_login.html" class="button mentor">
+                    <i class="fas fa-user-tie"></i>
+                </a>
+                <div class="button-text">Mentor</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

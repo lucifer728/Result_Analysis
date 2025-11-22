@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result</title>
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Custom CSS -->
+    <style>
+        /* Background with a new color and smooth gradient */
+        body {
+            background: linear-gradient(135deg, #cce7ff, #e6f7ff);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            animation: background-animation 10s infinite alternate;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Keyframe animation for smooth background effect */
+        @keyframes background-animation {
+            0% {
+                background: linear-gradient(135deg, #cce7ff, #e6f7ff);
+            }
+            100% {
+                background: linear-gradient(135deg, #e6f7ff, #cce7ff);
+            }
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            max-width: 1100px;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        /* Fade-in animation for the container */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .row {
+            margin: 0;
+        }
+
+        .profile-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            transform: translateY(20px);
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        /* Slide-up animation for the profile card */
+        @keyframes slideUp {
+            0% {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #007bff;
+            object-fit: cover;
+        }
+
+        .profile-details {
+            padding-left: 20px;
+            text-align: left;
+            width: 70%;
+        }
+
+        .profile-details table {
+            width: 100%;
+            text-align: left;
+        }
+
+        .profile-details td {
+            padding: 8px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            transform: translateY(20px);
+            animation: tableSlideUp 0.6s ease-out forwards;
+        }
+
+        /* Slide-up animation for the table */
+        @keyframes tableSlideUp {
+            0% {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .marks-table th, .marks-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .marks-table th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .marks-table td {
+            background-color: #f9f9f9;
+            color: #555;
+        }
+
+        .marks-table tr:nth-child(even) {
+            background-color: #e9f7fc;
+        }
+
+        .marks-table tr:nth-child(odd) {
+            background-color: #f3f7fc;
+        }
+
+        .result-fail {
+            background-color: #ffcccc;
+            color: red;
+        }
+
+        .result-pass {
+            background-color: #c3e6cb;
+            color: green;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .footer p {
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 20px;
+            animation: fadeIn 1s forwards;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Student Profile Section -->
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="profile-card">
+                    <!-- Photo on the Left -->
+                    <img src="profile.jpg" alt="Student Photo" class="profile-photo">
+                    <!-- Student Details on the Right -->
+                    <div class="profile-details">
+                        <table>
+                            <tr>
+                                <td><strong>Full Name</strong></td>
+                                <td>Shudhanshu Kumar Pandey</td>
+                            </tr>
+                            <tr>
+                                <td><strong>USN</strong></td>
+                                <td>123456</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Semester</strong></td>
+                                <td>5th</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Section</strong></td>
+                                <td>A</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marks Section -->
+        <div class="marks-section">
+            <h4 class="text-center mb-3" style="color: #007bff;">Marks Details</h4>
+            <table class="marks-table">
+                <thead>
+                    <tr>
+                        <th>Courses</th>
+                        <th>IA-1 Marks</th>
+                        <th>IA-2 Marks</th>
+                        <th>IA Total</th>
+                        <th>Assignment Marks</th>
+                        <th>Lab Marks</th>
+                        <th>Total Marks</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Example Fail Row -->
+                    <tr class="result-fail">
+                        <td>BCS501</td>
+                        <td>15</td>
+                        <td>20</td>
+                        <td>35</td>
+                        <td>10</td>
+                        <td>20</td>
+                        <td>65</td>
+                        <td>Fail</td>
+                    </tr>
+                    <!-- Example Pass Row -->
+                    <tr class="result-pass">
+                        <td>BCS502</td>
+                        <td>20</td>
+                        <td>18</td>
+                        <td>38</td>
+                        <td>18</td>
+                        <td>20</td>
+                        <td>76</td>
+                        <td>Pass</td>
+                    </tr>
+                    <tr class="result-pass">
+                        <td>BCS503</td>
+                        <td>18</td>
+                        <td>19</td>
+                        <td>37</td>
+                        <td>15</td>
+                        <td>18</td>
+                        <td>70</td>
+                        <td>Pass</td>
+                    </tr>
+                    <tr class="result-pass">
+                        <td>BCSL504</td>
+                        <td>19</td>
+                        <td>16</td>
+                        <td>35</td>
+                        <td>14</td>
+                        <td>20</td>
+                        <td>69</td>
+                        <td>Pass</td>
+                    </tr>
+                    <tr class="result-fail">
+                        <td>BCS515B</td>
+                        <td>10</td>
+                        <td>12</td>
+                        <td>22</td>
+                        <td>8</td>
+                        <td>14</td>
+                        <td>44</td>
+                        <td>Fail</td>
+                    </tr>
+                    <tr class="result-pass">
+                        <td>BCS586</td>
+                        <td>20</td>
+                        <td>20</td>
+                        <td>40</td>
+                        <td>16</td>
+                        <td>20</td>
+                        <td>80</td>
+                        <td>Pass</td>
+                    </tr>
+                    <tr class="result-pass">
+                        <td>BRMK557</td>
+                        <td>19</td>
+                        <td>20</td>
+                        <td>39</td>
+                        <td>16</td>
+                        <td>18</td>
+                        <td>73</td>
+                        <td>Pass</td>
+                    </tr>
+                    <tr class="result-pass">
+                        <td>BCS508</td>
+                        <td>18</td>
+                        <td>17</td>
+                        <td>35</td>
+                        <td>14</td>
+                        <td>20</td>
+                        <td>69</td>
+                        <td>Pass</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer Section -->
+        <div class="footer">
+            <p id="overall-result"><strong>Overall Result: PASSED</strong></p>
+        </div>
+    </div>
+
+    <!-- Bootstrap Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        // JavaScript to calculate overall result
+        const rows = document.querySelectorAll(".marks-table tbody tr");
+        let overallResult = "PASSED";
+        rows.forEach(row => {
+            const resultCell = row.cells[7]; // Result column index
+            if (resultCell.textContent.toLowerCase() === "fail") {
+                overallResult = "FAILED";
+            }
+        });
+        // document.getElementById("overall-result").textContent = Overall Result: ${overallResult};
+    </script>
+</body>
+</html>

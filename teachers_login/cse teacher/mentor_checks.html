@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Password</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            height: 400px; /* Adjusted height */
+            width: 550px;
+            text-align: center;
+            background: #ffffff;
+            padding: 20px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        label {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 5px;
+            align-self: flex-start;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .button {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            color: #fff;
+            background: #28a745;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .button:hover {
+            background: #218838;
+        }
+
+        .link {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Update Password</h1>
+       <!-- Keep your full styling as it is -->
+<form action="/college project/teachers_login/cse teacher/mentor_checks.php" method="post">
+    <label for="teacher_name">Teacher Name:</label>
+    <input type="text" id="teacher_name" name="teacher_name" placeholder="Enter your Teacher Name" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="Enter your Email" required>
+
+    <label for="new_password">New Password:</label>
+    <input type="password" id="new_password" name="new_password" placeholder="Enter your New Password" required>
+
+    <button type="submit" class="button">Update Password</button>
+</form>
+
+<a href="/college project/teachers_login/cse teacher/mentor_login.html" class="link">Back to Login</a>
+
+    </div>
+</body>
+</html>

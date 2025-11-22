@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturer - Student Marks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 20px;
+            color: #333;
+        }
+
+        .container {
+            margin: 20px auto;
+            max-width: 1200px;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th, table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        table th {
+            background-color: #6c5ce7;
+            color: white;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            background-color: #0984e3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .action-btn.delete {
+            background-color: #d63031;
+        }
+
+        .action-btn.update {
+            background-color: #00b894;
+        }
+
+        .input-btn {
+            margin: 10px;
+            display: inline-block;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        #updateForm {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .undo-redo-btns {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Marks Table</h1>
+    <div class="container">
+        <!-- Excel Import -->
+        <h3>Import Excel</h3>
+        <input type="file" id="excelFile" accept=".csv" />
+        <button class="action-btn" onclick="importExcel()">Import</button>
+
+        <!-- Table -->
+        <h3>Student Marks Table</h3>
+        <table id="marksTable">
+            <thead>
+                <tr>
+                    <th>USN</th>
+                    <th>IA-1 Marks</th>
+                    <th>IA-2 Marks</th>
+                    <th>IA Total</th>
+                    <th>Assignment Marks</th>
+                    <th>Lab Marks</th>
+                    <th>Total Internal Marks</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Rows will appear here -->
+            </tbody>
+        </table>
+
+        <!-- Add Student -->
+        <div>
+
+            <form action="sub_1.php" method="POST">
+                <input type="text" id="usn" name="usn" placeholder="USN" required />
+                <input type="number" id="ia1" name="ia1" placeholder="IA-1 Marks" />
+                <input type="number" id="ia2" name="ia2" placeholder="IA-2 Marks" />
+                <input type="number" id="assignment" name="assignment" placeholder="Assignment Marks" />
+                <input type="number" id="lab" name="lab" placeholder="Lab Marks" />
+                <button class="action-btn" type="submit">Add Student</button>
+            </form>
+            
+        </div>
+
+        <!-- Update Form -->
+        <div id="updateForm">
+            <h3>Update Student Marks</h3>
+            <input type="text" id="updateUsn" placeholder="USN" />
+            <input type="number" id="updateIa1" placeholder="IA-1 Marks" />
+            <input type="number" id="updateIa2" placeholder="IA-2 Marks" />
+            <input type="number" id="updateAssignment" placeholder="Assignment Marks" />
+            <input type="number" id="updateLab" placeholder="Lab Marks" />
+            <button class="action-btn" onclick="updateStudent()">Update Student</button>
+            <button class="action-btn" onclick="cancelUpdate()">Cancel</button>
+        </div>
+
+        <!-- Undo/Redo Buttons -->
+        <div class="undo-redo-btns">
+            <button class="action-btn" onclick="undo()">Undo</button>
+            <button class="action-btn" onclick="redo()">Redo</button>
+        </div>
+        <a href="dashboard.html">Back</a>
+
+        <!-- Save to Database Button -->
+        <button class="action-btn" onclick="saveToDatabase()">Save to Database</button>
+    </div>
+
+    <script>
+        let students = [];
+        let updateIndex = -1;
+        let history = [];
+        let redoHistory = [];
+
+        // Function to calculate AI and Total Internal Marks
+        function calculate(student) {
+            student.ai = (student.ia1 + student.ia2) / 2; // AI is average of IA-1 and IA-2
+            student.totalInternal = student.ai + student.assignment + student.lab; // Total Internal Marks includes AI, Assignment Marks, and Lab Marks
+        }
+
+        // Function to render the table
+        function renderTable() {
+            const tableBody = document.getElementById("tableBody");
+            tableBody.innerHTML = "";
+            students.forEach((student, index) => {
+                calculate(student);
+                tableBody.innerHTML += `
+                    <tr>
+                        <td>${student.usn}</td>
+                        <td>${student.ia1}</td>
+                        <td>${student.ia2}</td>
+                        <td>${student.ai}</td>
+                        <td>${student.assignment}</td>
+                        <td>${student.lab}</td>
+                        <td>${student.totalInternal}</td>
+                        <td>
+                            <button class="action-btn update" onclick="editStudent(${index})">Update</button>
+                            <button class="action-btn delete" onclick="deleteStudent(${index})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Add Student
+        function addStudent() {
+            const usn = document.getElementById("usn").value;
+            const ia1 = parseFloat(document.getElementById("ia1").value) || 0;
+            const ia2 = parseFloat(document.getElementById("ia2").value) || 0;
+            const assignment = parseFloat(document.getElementById("assignment").value) || 0;
+            const lab = parseFloat(document.getElementById("lab").value) || 0;
+
+            students.push({ usn, ia1, ia2, assignment, lab });
+            saveHistory();
+            renderTable();
+        }
+
+        // Edit Student
+        function editStudent(index) {
+            updateIndex = index;
+            const student = students[index];
+            document.getElementById("updateUsn").value = student.usn;
+            document.getElementById("updateIa1").value = student.ia1;
+            document.getElementById("updateIa2").value = student.ia2;
+            document.getElementById("updateAssignment").value = student.assignment;
+            document.getElementById("updateLab").value = student.lab;
+
+            document.getElementById("updateForm").style.display = "block";
+        }
+
+        // Update Student
+        function updateStudent() {
+            const usn = document.getElementById("updateUsn").value;
+            const ia1 = parseFloat(document.getElementById("updateIa1").value) || 0;
+            const ia2 = parseFloat(document.getElementById("updateIa2").value) || 0;
+            const assignment = parseFloat(document.getElementById("updateAssignment").value) || 0;
+            const lab = parseFloat(document.getElementById("updateLab").value) || 0;
+
+            students[updateIndex] = { usn, ia1, ia2, assignment, lab };
+            saveHistory();
+            renderTable();
+            cancelUpdate();
+        }
+
+        // Cancel Update
+        function cancelUpdate() {
+            document.getElementById("updateForm").style.display = "none";
+        }
+
+        // Delete Student
+        function deleteStudent(index) {
+            students.splice(index, 1);
+            saveHistory();
+            renderTable();
+        }
+
+        // Save to History
+        function saveHistory() {
+            history.push(JSON.parse(JSON.stringify(students)));
+            redoHistory = []; // Clear redo history when new action is performed
+        }
+
+        // Undo
+        function undo() {
+            if (history.length > 1) {
+                redoHistory.push(history.pop());
+                students = JSON.parse(JSON.stringify(history[history.length - 1]));
+                renderTable();
+            }
+        }
+
+        // Redo
+        function redo() {
+            if (redoHistory.length > 0) {
+                const state = redoHistory.pop();
+                history.push(state);
+                students = JSON.parse(JSON.stringify(state));
+                renderTable();
+            }
+        }
+
+        // Save Data to Database (Simulating with Console)
+        function saveToDatabase() {
+            console.log("Data saved to database:", students);
+            alert("Data has been saved to database!");
+        }
+
+        // Import Excel (CSV)
+        function importExcel() {
+            const file = document.getElementById("excelFile").files[0];
+            if (!file) return alert("Please upload a valid CSV file!");
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const rows = e.target.result.split("\n").slice(1);  // Skip header row
+                rows.forEach(row => {
+                    const [usn, ia1, ia2, assignment, lab] = row.split(",");
+                    students.push({ usn, ia1: parseFloat(ia1), ia2: parseFloat(ia2), assignment: parseFloat(assignment), lab: parseFloat(lab) });
+                });
+                saveHistory();
+                renderTable();
+            };
+            reader.readAsText(file);
+        }
+    </script>
+</body>
+</html>

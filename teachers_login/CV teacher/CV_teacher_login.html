@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+        h1 {
+            text-align: center;
+            color: #343a40;
+        }
+        form {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #495057;
+        }
+        select, input[type="text"], input[type="password"], input[type="email"], input[type="submit"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 16px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+        select:hover, input[type="text"]:hover, input[type="password"]:hover, input[type="email"]:hover {
+            border-color: #80bdff;
+            outline: none;
+        }
+        input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Teacher Login</h1>
+    <form action="password_checking.php" method="post">
+        <!-- Username Input -->
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        
+        <!-- Password Input -->
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        
+        <!-- Email Input -->
+        
+        <!-- Course Name Dropdown -->
+        <label for="course">Course Name:</label>
+        <select id="course" name="course" required>
+            <option value="">Select a Course</option>
+            <option value="1st_CV_sub1">1st_CV_sub1</option>
+            <option value="1st_CV_sub2">1st_CV_sub2</option>
+            <option value="1st_CV_sub3">1st_CV_sub3</option>
+            <option value="1st_CV_sub4">1st_CV_sub4</option>
+            <option value="1st_CV_sub5">1st_CV_sub5</option>
+            <option value="1st_CV_sub6">1st_CV_sub6</option>
+            <option value="1st_CV_sub7">1st_CV_sub7</option>
+            <option value="1st_CV_sub8">1st_CV_sub8</option>
+            <option value="1st_CV_sub9">1st_CV_sub9</option>
+        </select>
+        
+        <!-- Login Button -->
+        <input type="submit" value="Login">
+    </form>
+</body>
+</html>

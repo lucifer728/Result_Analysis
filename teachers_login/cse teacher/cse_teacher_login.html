@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE Teacher Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+        h1 {
+            text-align: center;
+            color: #343a40;
+        }
+        form {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #495057;
+        }
+        select, input[type="text"], input[type="password"], input[type="submit"], button {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 16px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+        select:hover, input[type="text"]:hover, input[type="password"]:hover, button:hover {
+            border-color: #80bdff;
+            outline: none;
+        }
+        input[type="submit"], button {
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        button {
+            margin-top: 10px;
+        }
+        button.new-reg {
+            background-color: #28a745;
+        }
+        button.new-reg:hover {
+            background-color: #218838;
+        }
+        button.forgot-pass {
+            background-color: #dc3545;
+        }
+        button.forgot-pass:hover {
+            background-color: #c82333;
+        }
+        .back-btn {
+    display: inline;
+    justify-content: center;
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    background-color: #00b894;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+.back-btn:hover {
+    background-color: #019875;
+}
+    </style>
+</head>
+<body>
+    <h1>CSE Teacher Login</h1>
+    <form action="/college%20project/teachers_login/cse%20teacher/cse_password_checking.php" method="post">
+
+        <!-- Username Input -->
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        
+        <!-- Password Input -->
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        
+        <!-- Course Name Dropdown -->
+        <label for="course">Course Name:</label>
+       <select id="course" name="course" required>
+    <option value="">Select a Course</option>
+    <option value="sub_1">Subject 1</option>
+    <option value="sub_2">Subject 2</option>
+    <option value="sub_3">Subject 3</option>
+    <option value="sub_4">Subject 4</option>
+    <option value="sub_5">Subject 5</option>
+    <option value="sub_6">Subject 6</option>
+    <option value="sub_7">Subject 7</option>
+    <option value="sub_8">Subject 8</option>
+    <option value="sub_9">Subject 9</option>
+</select>
+
+        
+        <!-- Login Button -->
+        <input type="submit" value="Login">
+    </form>
+    
+    <!-- Buttons for New Registration and Forgot Password -->
+    <!-- <button class="new-reg" onclick="window.location.href='cse_new_adminLogin.html'">New Teacher Registration</button> -->
+    <button class="forgot-pass" onclick="window.location.href='cse_reset_password.html'">Forgot Password</button>
+    <a href="/college%20project/all_branch.html" class="back-btn">⬅ Back</a>
+</body>
+</html>

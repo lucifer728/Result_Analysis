@@ -1,0 +1,7 @@
+
+/uploads/
+/cache/
+*.log
+*.env
+*.zip
+*.exe

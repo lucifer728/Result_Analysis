@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturer Dashboard</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+             color: #333;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Dark Theme */
+        body.dark-mode {
+            background: #2d3436;
+            color: #ecf0f1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: #2d3436;
+            padding: 30px 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 50px;
+            color: #fff;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #b2bec3;
+            text-decoration: none;
+            padding: 15px 10px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: #fff;
+            background-color: #6c5ce7;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #2d3436;
+            min-width: 160px;
+            z-index: 1;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .dropdown-content a {
+            color: #b2bec3;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-weight: normal;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #6c5ce7;
+            color: #fff;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 270px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            color: #2d3436;
+        }
+
+        /* Subject Grid */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .subject-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2d3436;
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .subject-card.purple {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: #fff;
+        }
+
+        .subject-card.orange {
+            background: linear-gradient(135deg, #e17055, #fab1a0);
+            color: #fff;
+        }
+
+        .subject-card.green {
+            background: linear-gradient(135deg, #00b894, #55efc4);
+            color: #fff;
+        }
+
+        .subject-card.red {
+            background: linear-gradient(135deg, #d63031, #ff7675);
+            color: #fff;
+        }
+
+        .subject-card.blue {
+            background: linear-gradient(135deg, #0984e3, #74b9ff);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Lecturer Dashboard</h2>
+        <a href="dashboard.html">Home</a>
+
+        <!-- My Class Dropdown -->
+        <div class="dropdown">
+            <a href="#">Class Division</a>
+            <div class="dropdown-content">
+                <a href="section_a.php">Section A</a>
+                <a href="section_b.php">Section B</a>
+                <a href="section_c.php">Section C</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="#">Theme</a>
+            <div class="dropdown-content">
+                <a href="#" onclick="toggleTheme('light')">Light</a>
+                <a href="#" onclick="toggleTheme('dark')">Dark</a>
+            </div>
+        </div>
+
+        <!-- Logout Option -->
+        <a href="#" onclick="logout()">Log Out</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <h1>  
+                Welcome to the 5<sup>th</sup> Semester Engineering Lecturer Dashboard
+            </h1>
+        </div>
+
+        <!-- Subjects Grid -->
+        <div class="subjects-grid">
+            <div class="subject-card purple" onclick="location.href='sub_1.php'">BCS501</div>
+            <div class="subject-card orange" onclick="location.href='sub_2.php'">BCS502</div>
+            <div class="subject-card green" onclick="location.href='sub_3.php'">BCS503</div>
+            <div class="subject-card red" onclick="location.href='sub_4.php'">BCSL504</div>
+            <div class="subject-card blue" onclick="location.href='sub_5.php'">BCS515B</div>
+            <div class="subject-card purple" onclick="location.href='sub_6.php'">BCS586</div>
+            <div class="subject-card orange" onclick="location.href='sub_7.php'">BRMK557</div>
+            <div class="subject-card green" onclick="location.href='sub_8.php'">BCS508</div>
+            <div class="subject-card red" onclick="location.href='sub_9.php'">BNSK/BPEK/BYO-559</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+        }
+
+        function logout() {
+            // Clear session storage or local storage (frontend only)
+            sessionStorage.clear();
+            localStorage.clear();
+
+            // Redirect to login page
+            window.location.href = "admin_login.html";
+        }
+    </script>
+</body>
+</html>

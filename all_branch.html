@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Branches</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #00509e;
+        }
+        .branches {
+            list-style-type: none;
+            padding: 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .branches li {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e0f7fa;
+            border: 1px solid #00acc1;
+            border-radius: 5px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+            z-index: 1;
+        }
+        .branches li:hover {
+            background-color: #b2ebf2;
+            transform: scale(1.02);
+            z-index: 2;
+        }
+        .branches li:hover .semesters {
+            display: block;
+        }
+        .semesters {
+            display: none;
+            position: absolute;
+            top: -10px;
+            left: 200px;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 3;
+        }
+        .semesters ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .semesters ul li {
+            margin: 5px 0;
+        }
+        .semesters ul li a {
+            text-decoration: none;
+            color: #00509e;
+            transition: color 0.3s;
+        }
+        .semesters ul li a:hover {
+            color: #ff5722;
+        }
+            .back-btn {
+    display: inline;
+    justify-content: center;
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    background-color: #00b894;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+.back-btn:hover {
+    background-color: #019875;
+}
+    </style>
+</head>
+<body>
+    <h1>Engineering Branches</h1>
+    <ul class="branches">
+        <li>
+            <span>Computer Science</span>
+            <div class="semesters">
+                <p>Semesters:</p>
+                <ul>
+                    <li><a href="teachers_login/cse teacher/cse_teacher_login.html" >Semester 1</a></li>
+                    <li><a href="teachers_login/cse teacher/cse_teacher_login.html" >Semester 2</a></li>
+                    <li><a href="teachers_login/cse teacher/cse_teacher_login.html" >Semester 3</a></li>
+                    <li><a href="teachers_login/cse teacher/cse_teacher_login.html" >Semester 4</a></li>
+                    <li><a href="teachers_login/cse teacher/cse_teacher_login.html" >Semester 5</a></li>
+                    <li><a href="teachers_login/cse teacher/cse_teacher_login.html" >Semester 6</a></li>
+                    <li><a href="teachers_login/cse teacher/cse_teacher_login.html" >Semester 7</a></li>
+                    <li><a href="teachers_login/cse teacher/cse_teacher_login.html" >Semester 8</a></li>
+                </ul>
+            </div>
+        </li>
+        <li>
+            <span>Mechanical Engineering</span>
+            <div class="semesters">
+                <p>Semesters:</p>
+                <ul>
+                    <li><a href="teachers_login/ME_teacher_login.html" >Semester 1</a></li>
+                    <li><a href="teachers_login/ME_teacher_login.html" >Semester 2</a></li>
+                    <li><a href="teachers_login/ME_teacher_login.html" >Semester 3</a></li>
+                    <li><a href="teachers_login/ME_teacher_login.html" >Semester 4</a></li>
+                    <li><a href="teachers_login/ME_teacher_login.html" >Semester 5</a></li>
+                    <li><a href="teachers_login/ME_teacher_login.html" >Semester 6</a></li>
+                    <li><a href="teachers_login/ME_teacher_login.html" >Semester 7</a></li>
+                    <li><a href="teachers_login/ME_teacher_login.html" >Semester 8</a></li>
+                </ul>
+            </div>
+        </li>
+        <li>
+            <span>Civil Engineering</span>
+            <div class="semesters">
+                <p>Semesters:</p>
+                <ul>
+                    <li><a href="teachers_login/CV_teacher_login.html" >Semester 1</a></li>
+                    <li><a href="teachers_login/CV_teacher_login.html" >Semester 2</a></li>
+                    <li><a href="teachers_login/CV_teacher_login.html" >Semester 3</a></li>
+                    <li><a href="teachers_login/CV_teacher_login.html" >Semester 4</a></li>
+                    <li><a href="teachers_login/CV_teacher_login.html" >Semester 5</a></li>
+                    <li><a href="teachers_login/CV_teacher_login.html" >Semester 6</a></li>
+                    <li><a href="teachers_login/CV_teacher_login.html" >Semester 7</a></li>
+                    <li><a href="teachers_login/CV_teacher_login.html" >Semester 8</a></li>
+                </ul>
+            </div>
+        </li>
+        <li>
+            <span>Electrical Engineering</span>
+            <div class="semesters">
+                <p>Semesters:</p>
+                <ul>
+                    <li><a href="teachers_login/EC_teacher_login.html" >Semester 1</a></li>
+                    <li><a href="teachers_login/EC_teacher_login.html" >Semester 2</a></li>
+                    <li><a href="teachers_login/EC_teacher_login.html" >Semester 3</a></li>
+                    <li><a href="teachers_login/EC_teacher_login.html" >Semester 4</a></li>
+                    <li><a href="teachers_login/EC_teacher_login.html" >Semester 5</a></li>
+                    <li><a href="teachers_login/EC_teacher_login.html" >Semester 6</a></li>
+                    <li><a href="teachers_login/EC_teacher_login.html" >Semester 7</a></li>
+                    <li><a href="teachers_login/EC_teacher_login.html" >Semester 8</a></li>
+                </ul>
+            </div>
+        </li>
+    </ul>
+    <a href="/college%20project/index.html" class="back-btn">⬅ Back</a>
+</body>
+</html>
